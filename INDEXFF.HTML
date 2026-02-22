@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Fire Headshot Simulator - Educational Purpose</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 500px;
+            width: 100%;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+            text-align: center;
+        }
+        
+        .disclaimer {
+            background: #fff3cd;
+            color: #856404;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            font-size: 14px;
+            text-align: center;
+            border-left: 4px solid #ffc107;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 600;
+        }
+        
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .results {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            display: none;
+        }
+        
+        .results.show {
+            display: block;
+        }
+        
+        .stat-box {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        
+        .stat-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .stat-value.improved {
+            color: #28a745;
+        }
+        
+        .improvement-badge {
+            background: #d4edda;
+            color: #155724;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        footer {
+            margin-top: 20px;
+            text-align: center;
+            color: #999;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Free Fire Headshot Simulator</h1>
+        
+        <div class="disclaimer">
+            <strong>⚠️ EDUCATIONAL PURPOSE ONLY</strong><br>
+            This is a simulation tool for learning web development. 
+            It does not modify or interact with the actual game.
+        </div>
+        
+        <div class="input-group">
+            <label for="headshot">Current Headshot Percentage (0-100):</label>
+            <input type="number" id="headshot" min="0" max="100" step="1" placeholder="Enter your current % (e.g., 50)">
+        </div>
+        
+        <button onclick="simulateImprovement()">🚀 Simulate Improvement</button>
+        
+        <div class="results" id="results">
+            <div class="stat-box">
+                <div class="stat">
+                    <div class="stat-label">Current</div>
+                    <div class="stat-value" id="currentValue">0%</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">Improved</div>
+                    <div class="stat-value improved" id="improvedValue">0%</div>
+                </div>
+            </div>
+            <div class="improvement-badge" id="improvementMsg"></div>
+        </div>
+        
+        <footer>
+            Created for educational purposes | Does not affect actual gameplay
+        </footer>
+    </div>
+
+    <script>
+        function simulateImprovement() {
+            const input = document.getElementById('headshot');
+            let currentValue = parseInt(input.value);
+            
+            // Validate input
+            if (isNaN(currentValue) || currentValue < 0) {
+                currentValue = 0;
+            } else if (currentValue > 100) {
+                currentValue = 100;
+            }
+            
+            // Educational algorithm: simulates improvement based on learning patterns
+            // This is purely fictional and for demonstration only
+            let improvedValue;
+            
+            if (currentValue < 30) {
+                // Beginners show dramatic improvement
+                improvedValue = Math.min(currentValue + 25, 95);
+            } else if (currentValue < 60) {
+                // Intermediate players improve steadily
+                improvedValue = Math.min(currentValue + 15, 98);
+            } else {
+                // Advanced players see smaller gains
+                improvedValue = Math.min(currentValue + 8, 99);
+            }
+            
+            // Add some randomness to make it interesting
+            improvedValue = Math.min(improvedValue + Math.floor(Math.random() * 5), 99);
+            
+            // Update display
+            document.getElementById('currentValue').textContent = currentValue + '%';
+            document.getElementById('improvedValue').textContent = improvedValue + '%';
+            
+            // Calculate and display improvement
+            const improvement = improvedValue - currentValue;
+            let msg = `✨ Simulated improvement: +${improvement}% accuracy!`;
+            
+            if (improvement > 20) {
+                msg += " Great potential for growth!";
+            } else if (improvement > 10) {
+                msg += " Consistent progress!";
+            } else {
+                msg += " Fine-tuning your skills!";
+            }
+            
+            document.getElementById('improvementMsg').textContent = msg;
+            document.getElementById('results').classList.add('show');
+            
+            // Log for educational purposes
+            console.log('Educational simulation - Algorithm used:', {
+                input: currentValue,
+                output: improvedValue,
+                algorithm: 'Fictional improvement curve for demonstration'
+            });
+        }
+        
+        // Allow Enter key to trigger simulation
+        document.getElementById('headshot').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                simulateImprovement();
+            }
+        });
+    </script>
+</body>
+</html>
